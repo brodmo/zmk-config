@@ -21,10 +21,23 @@
 
 / {
     behaviors {
-        rgb_hue: rgb_hue {
+        // Shift (right pinky) turns the knob's hue control into brightness.
+        light_dn: light_dn {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_HUD>, <&rgb_ug RGB_BRD>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        light_up: light_up {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_HUI>, <&rgb_ug RGB_BRI>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        rgb_knob: rgb_knob {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
-            bindings = <&rgb_ug RGB_HUD>, <&rgb_ug RGB_HUI>;
+            bindings = <&light_dn>, <&light_up>;
         };
     };
 
@@ -53,20 +66,20 @@
         num_sym_layer {
             display-name = "NUM/SYM";
             // -------------------------------------------------------------------------------
-            // |     |  1  |  2  |  3  |  4  |  5  | RGB  |   | PREV |  6  |  7  |  8  |  9  |  0  |     |
-            // |     |  ß  |  ö  |  ä  |  ü  |  `  | BOOT |   | BOOT |  -  |  =  |  [  |  ]  |  \  |     |
-            // |     | BRD | BRI | BT1 | BT2 | BTCR|                 |     | TAB<| TAB>|     |     |     |
-            //                   |     |CMDSP|SHFT |                 |     |     |     |
-            // Knob: hue
-            // TAB< / TAB>: previous/next tab (Cmd+Shift+[ / ]). CMDSP: Cmd+Space.
+            // | BOOT |  1  |  2  |  3  |  4  |  5  |      |   | PREV |  6  |  7  |  8  |  9  |  0  | BOOT |
+            // |      |  ß  |  ö  |  ä  |  ü  |     | RGB  |   | SHOT |  `  |  -  |  =  |  [  |  ]  |  \   |
+            // |      |     |     | BT1 | BT2 | BTCR|                 |     | TAB<| TAB>|     |     |      |
+            //                    |     |CMDSP|SHFT |                 |     |     |     |
+            // Knob: hue; with Shift (right pinky) held: brightness.
+            // TAB< / TAB>: previous/next tab (Cmd+Shift+[ / ]). CMDSP: Cmd+Space. SHOT: area screenshot (Cmd+Shift+4).
             // SHFT: for shifted symbols, since L1 and Shift share the right thumb.
             bindings = <
-                &trans &kp N1       &kp N2       &kp N3     &kp N4          &kp N5 &rgb_ug RGB_TOG &kp C_PREV  &kp N6    &kp N7    &kp N8   &kp N9   &kp N0   &trans
-                &trans &kp LA(D)    &kp LA(SEMI) &kp LA(A)  &kp LA(I)       &kp GRAVE &bootloader &bootloader &kp MINUS &kp EQUAL &kp LBKT &kp RBKT &kp BSLH &trans
-                &trans &rgb_ug RGB_BRD &rgb_ug RGB_BRI &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_CLR      &trans &kp LG(LS(LBKT)) &kp LG(LS(RBKT)) &trans &trans &trans
-                                                 &trans     &kp LG(SPACE)   &kp LSHFT                      &trans    &trans    &trans
+                &bootloader &kp N1  &kp N2       &kp N3       &kp N4       &kp N5     &trans          &kp C_PREV &kp N6    &kp N7           &kp N8           &kp N9   &kp N0   &bootloader
+                &trans  &kp LA(D)   &kp LA(SEMI) &kp LA(A)    &kp LA(I)    &trans     &rgb_ug RGB_TOG &kp LG(LS(N4)) &kp GRAVE &kp MINUS        &kp EQUAL        &kp LBKT &kp RBKT &kp BSLH
+                &trans  &trans      &trans       &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_CLR                            &trans    &kp LG(LS(LBKT)) &kp LG(LS(RBKT)) &trans   &trans   &trans
+                                                 &trans       &kp LG(SPACE) &kp LSHFT                            &trans    &trans           &trans
             >;
-            sensor-bindings = <&rgb_hue &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_DN C_VOL_UP>;
+            sensor-bindings = <&rgb_knob &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
     };
 };
