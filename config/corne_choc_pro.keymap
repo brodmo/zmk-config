@@ -67,7 +67,7 @@
             display-name = "NUM/SYM";
             // -------------------------------------------------------------------------------
             // | BOOT |  1  |  2  |  3  |  4  |  5  |      |   | PREV |  6  |  7  |  8  |  9  |  0  | BOOT |
-            // |      |  ß  |  ö  |  ä  |  ü  |     | RGB  |   | SHOT |  `  |  -  |  =  |  [  |  ]  |  \   |
+            // |      |  ß  |  ü  |  ö  |  ä  |     | RGB  |   | SHOT |  `  |  -  |  =  |  [  |  ]  |  \   |
             // |      |     |     | BT1 | BT2 | BTCR|                 |     | TAB<| TAB>|     |     |      |
             //                    |     |CMDSP|SHFT |                 |     |     |     |
             // Knob: hue; with Shift (right pinky) held: brightness.
@@ -75,7 +75,7 @@
             // SHFT: for shifted symbols, since L1 and Shift share the right thumb.
             bindings = <
                 &bootloader &kp N1  &kp N2       &kp N3       &kp N4       &kp N5     &trans          &kp C_PREV &kp N6    &kp N7           &kp N8           &kp N9   &kp N0   &bootloader
-                &trans  &kp LA(D)   &kp LA(SEMI) &kp LA(A)    &kp LA(I)    &trans     &rgb_ug RGB_TOG &kp LG(LS(N4)) &kp GRAVE &kp MINUS        &kp EQUAL        &kp LBKT &kp RBKT &kp BSLH
+                &trans  &kp LA(D)   &kp LA(I)    &kp LA(SEMI) &kp LA(A)    &trans     &rgb_ug RGB_TOG &kp LG(LS(N4)) &kp GRAVE &kp MINUS        &kp EQUAL        &kp LBKT &kp RBKT &kp BSLH
                 &trans  &trans      &trans       &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_CLR                            &trans    &kp LG(LS(LBKT)) &kp LG(LS(RBKT)) &trans   &trans   &trans
                                                  &trans       &kp LG(SPACE) &kp LSHFT                            &trans    &trans           &trans
             >;
