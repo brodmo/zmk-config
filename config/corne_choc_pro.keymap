@@ -50,7 +50,7 @@
             // |  TAB |  Q  |  W  |  E  |  R  |  T  | MUTE |   | NEXT |  Y  |  U  |  I  |  O  |  P  | ESC  |
             // | ALT  |  A  |  S  |  D  |  F  |  G  |  PP  |   | MIC  |  H  |  J  |  K  |  L  |  ;  |  '   |
             // | CTRL |  Z  |  X  |  C  |  V  |  B  |                 |  N  |  M  |  ,  |  .  |  /  | SHFT |
-            //                    | CMD | SPC | HYP |           | L1/ENT | BSPC | SHFT |
+            //                    | CMD | SPC | HYP |           | L1/ENT | SHFT | BSPC |
             // HYP sends F18: Hammerspoon's Hyper (tap: Esc). MIC sends F19, bound to mic mute in Hammerspoon.
             // Letters are QWERTY positions; macOS maps them to Colemak-DH.
             // Right pinky SHFT: for Shift+Enter, since Shift and Enter share the right thumb.
@@ -58,7 +58,7 @@
                 &kp TAB   &kp Q &kp W &kp E &kp R &kp T &kp C_MUTE &kp C_NEXT &kp Y &kp U  &kp I     &kp O   &kp P    &kp ESC
                 &kp LALT  &kp A &kp S &kp D &kp F &kp G &kp C_PP   &kp F19    &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
                 &kp LCTRL &kp Z &kp X &kp C &kp V &kp B                       &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp RSHFT
-                                      &kp LGUI &kp SPACE &kp F18           &lt 1 RET &kp BSPC &kp RSHFT
+                                      &kp LGUI &kp SPACE &kp F18           &lt 1 RET &kp RSHFT &kp BSPC
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
