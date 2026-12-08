@@ -13,9 +13,9 @@
     flavor = "hold-preferred";
 };
 
-// Bspc/Opt: Opt only if another key is pressed and released while held. Tap then hold: repeating Bspc.
+// Bspc/Opt: Opt as soon as another key is pressed while held. Tap then hold: repeating Bspc.
 &mt {
-    flavor = "balanced";
+    flavor = "hold-preferred";
     quick-tap-ms = <200>;
 };
 
