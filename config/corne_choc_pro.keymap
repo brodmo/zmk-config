@@ -13,6 +13,12 @@
     flavor = "hold-preferred";
 };
 
+// Bspc/Opt: Opt only if another key is pressed and released while held. Tap then hold: repeating Bspc.
+&mt {
+    flavor = "balanced";
+    quick-tap-ms = <200>;
+};
+
 / {
     chosen {
         zmk,physical-layout = &default_layout;
@@ -48,17 +54,18 @@
             display-name = "QWERTY";
             // ----------------------------------------------------------------------------------
             // |  TAB |  Q  |  W  |  E  |  R  |  T  | MUTE |   | NEXT |  Y  |  U  |  I  |  O  |  P  | ESC  |
-            // | ALT  |  A  |  S  |  D  |  F  |  G  |  PP  |   | MIC  |  H  |  J  |  K  |  L  |  ;  |  '   |
+            // | OPT  |  A  |  S  |  D  |  F  |  G  |  PP  |   | MIC  |  H  |  J  |  K  |  L  |  ;  |  '   |
             // | CTRL |  Z  |  X  |  C  |  V  |  B  |                 |  N  |  M  |  ,  |  .  |  /  | SHFT |
-            //                    | CMD | SHFT| HYP |           | L1/ENT | SPC | BSPC |
+            //                    | CMD | SHFT| HYP |           | L1/ENT | SPC | BSPC/OPT |
             // HYP sends F18: Hammerspoon's Hyper (tap: Esc). MIC sends F19, bound to mic mute in Hammerspoon.
             // Letters are QWERTY positions; macOS maps them to Colemak-DH.
             // Right pinky SHFT: for Cmd+Shift, since Cmd and Shift share the left thumb.
+            // BSPC/OPT held: umlauts via the OS layout on the vowel keys (Opt+A/O/U = ä/ö/ü, Opt+S = ß).
             bindings = <
                 &kp TAB   &kp Q &kp W &kp E &kp R &kp T &kp C_MUTE &kp C_NEXT &kp Y &kp U  &kp I     &kp O   &kp P    &kp ESC
                 &kp LALT  &kp A &kp S &kp D &kp F &kp G &kp C_PP   &kp F19    &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
                 &kp LCTRL &kp Z &kp X &kp C &kp V &kp B                       &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp RSHFT
-                                      &kp LGUI &kp LSHFT &kp F18           &lt 1 RET &kp SPACE &kp BSPC
+                                      &kp LGUI &kp LSHFT &kp F18           &lt 1 RET &kp SPACE &mt LALT BSPC
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
@@ -66,17 +73,17 @@
         num_sym_layer {
             display-name = "NUM/SYM";
             // -------------------------------------------------------------------------------
-            // | BOOT |  1  |  2  |  3  |  4  |  5  |      |   | PREV |  6  |  7  |  8  |  9  |  0  | BOOT |
-            // |      |     |  ü  |  ö  |  ä  |  ß  | RGB  |   | SHOT |  `  |  -  |  =  |  [  |  ]  |  \   |
+            // | BOOT |     |  `  |  -  |  =  |     |      |   | PREV |     |  [  |  ]  |  \  |     | BOOT |
+            // |      |  1  |  2  |  3  |  4  |  5  | RGB  |   | SHOT |  6  |  7  |  8  |  9  |  0  |      |
             // |      |     |     | BT1 | BT2 | BTCR|                 |     | TAB<| TAB>|     |     |      |
             //                    |     |     |     |                 |     |     |     |
             // Knob: hue; with Shift (right pinky) held: brightness.
             // TAB< / TAB>: previous/next tab (Cmd+Shift+[ / ]). SHOT: area screenshot (Cmd+Shift+4).
             bindings = <
-                &bootloader &kp N1  &kp N2       &kp N3       &kp N4       &kp N5     &trans          &kp C_PREV &kp N6    &kp N7           &kp N8           &kp N9   &kp N0   &bootloader
-                &trans  &trans      &kp LA(I)    &kp LA(SEMI) &kp LA(A)    &kp LA(D)  &rgb_ug RGB_TOG &kp LG(LS(N4)) &kp GRAVE &kp MINUS        &kp EQUAL        &kp LBKT &kp RBKT &kp BSLH
-                &trans  &trans      &trans       &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_CLR                            &trans    &kp LG(LS(LBKT)) &kp LG(LS(RBKT)) &trans   &trans   &trans
-                                                 &trans       &trans        &trans                               &trans    &trans           &trans
+                &bootloader &trans  &kp GRAVE    &kp MINUS    &kp EQUAL    &trans     &trans          &kp C_PREV     &trans    &kp LBKT         &kp RBKT         &kp BSLH &trans   &bootloader
+                &trans      &kp N1  &kp N2       &kp N3       &kp N4       &kp N5     &rgb_ug RGB_TOG &kp LG(LS(N4)) &kp N6    &kp N7           &kp N8           &kp N9   &kp N0   &trans
+                &trans      &trans  &trans       &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_CLR                                &trans    &kp LG(LS(LBKT)) &kp LG(LS(RBKT)) &trans   &trans   &trans
+                                                 &trans       &trans       &trans                                    &trans    &trans           &trans
             >;
             sensor-bindings = <&rgb_knob &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
