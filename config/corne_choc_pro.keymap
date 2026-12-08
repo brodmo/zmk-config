@@ -13,10 +13,12 @@
     flavor = "hold-preferred";
 };
 
-// Bspc/Opt: Opt as soon as another key is pressed while held. Tap then hold: repeating Bspc.
+// Bspc/Opt: Opt as soon as an umlaut key is pressed while held; any other key makes it Bspc. Tap then hold: repeating Bspc.
 &mt {
     flavor = "hold-preferred";
     quick-tap-ms = <200>;
+    // A S U O (QWERTY A D I ;) and both Shifts, for capitals
+    hold-trigger-key-positions = <15 17 10 26 41 39>;
 };
 
 / {
