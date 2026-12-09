@@ -75,17 +75,18 @@
         num_sym_layer {
             display-name = "NUM/SYM";
             // -------------------------------------------------------------------------------
-            // | BOOT | BTCR|  `  |  -  |  =  | BT1 |      |   | PREV | BT2 |  [  |  ]  |  \  | F12 | BOOT |
+            // | BOOT |     |  `  |  -  |  =  |     | BTCR |   | PREV |     |  [  |  ]  |  \  | F12 | BOOT |
             // |      |  1  |  2  |  3  |  4  |  5  | RGB  |   | SHOT |  6  |  7  |  8  |  9  |  0  | F11  |
             // |      | F1  | F2  | F3  | F4  | F5  |                 | F6  | F7  | F8  | F9  | F10 |      |
-            //                    |     |     |     |                 |     |     |     |
-            // Knob: hue; with Shift (right pinky) held: brightness.
+            //                    |     |     |     |                 |     | BT1 | BT2 |
+            // Knob: hue; with Shift (right pinky) held: brightness. Knob press: BT clear.
+            // BT1/BT2 on the thumb keys next to L1: deliberately awkward, so they're never hit by accident.
             // SHOT: area screenshot (Cmd+Shift+4). Tab switching lives on Hyper+D/V (Hammerspoon).
             bindings = <
-                &bootloader &bt BT_CLR &kp GRAVE &kp MINUS &kp EQUAL &bt BT_SEL 0 &trans          &kp C_PREV     &bt BT_SEL 1 &kp LBKT &kp RBKT &kp BSLH &kp F12 &bootloader
-                &trans      &kp N1     &kp N2    &kp N3    &kp N4    &kp N5       &rgb_ug RGB_TOG &kp LG(LS(N4)) &kp N6       &kp N7   &kp N8   &kp N9   &kp N0  &kp F11
-                &trans      &kp F1     &kp F2    &kp F3    &kp F4    &kp F5                                      &kp F6       &kp F7   &kp F8   &kp F9   &kp F10 &trans
-                                                 &trans    &trans    &trans                                      &trans       &trans   &trans
+                &bootloader &trans &kp GRAVE &kp MINUS &kp EQUAL &trans &bt BT_CLR      &kp C_PREV     &trans &kp LBKT &kp RBKT &kp BSLH &kp F12 &bootloader
+                &trans      &kp N1 &kp N2    &kp N3    &kp N4    &kp N5 &rgb_ug RGB_TOG &kp LG(LS(N4)) &kp N6 &kp N7   &kp N8   &kp N9   &kp N0  &kp F11
+                &trans      &kp F1 &kp F2    &kp F3    &kp F4    &kp F5                                &kp F6 &kp F7   &kp F8   &kp F9   &kp F10 &trans
+                                             &trans    &trans    &trans                                &trans &bt BT_SEL 0 &bt BT_SEL 1
             >;
             sensor-bindings = <&rgb_knob>;
         };
