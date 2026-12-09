@@ -4,6 +4,9 @@ set -e
 cd /workspace
 [ -d .west ] || west init -l config
 west update -f smart
+# Underglow instead of discrete LEDs, no battery blink on boot
+git -C zmk-rgbled-widget checkout -q -- .
+git -C zmk-rgbled-widget apply /zmk-config/patches/zmk-rgbled-widget.patch
 west zephyr-export
 mkdir -p /zmk-config/firmware
 
