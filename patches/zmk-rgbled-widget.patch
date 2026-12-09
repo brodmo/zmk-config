@@ -13,7 +13,7 @@ index 04529e2..c58b34a 100644
      int "Minimum wait duration between two blinks in ms"
      default 500
 diff --git a/src/widget.c b/src/widget.c
-index 0256142..12122cb 100644
+index 0256142..f76a5ab 100644
 --- a/src/widget.c
 +++ b/src/widget.c
 @@ -1,6 +1,5 @@
@@ -31,7 +31,7 @@ index 0256142..12122cb 100644
  #include <zmk/split/bluetooth/peripheral.h>
  
  #if __has_include(<zmk/split/central.h>)
-@@ -28,24 +28,14 @@
+@@ -28,24 +28,15 @@
  
  LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
  
@@ -53,14 +53,15 @@ index 0256142..12122cb 100644
 -static const uint8_t rgb_idx[] = {DT_NODE_CHILD_IDX(DT_ALIAS(led_red)),
 -                                  DT_NODE_CHILD_IDX(DT_ALIAS(led_green)),
 -                                  DT_NODE_CHILD_IDX(DT_ALIAS(led_blue))};
-+// Underglow colors for color values (black, red, green, yellow, blue, magenta, cyan, white)
++// Underglow colors for color values (black, red, green, yellow, blue, magenta, cyan, white).
++// Yellow leans red (hue 30), since green LEDs outshine red ones and true yellow looks green.
 +static const struct zmk_led_hsb underglow_colors[] = {
-+    {0, 0, 0},     {0, 100, 100},   {120, 100, 100}, {60, 100, 100},
++    {0, 0, 0},     {0, 100, 100},   {120, 100, 100}, {30, 100, 100},
 +    {240, 100, 100}, {300, 100, 100}, {180, 100, 100}, {0, 0, 100}};
  
  // map from color values to names, for logging
  static const char *color_names[] = {"black", "red",     "green", "yellow",
-@@ -97,16 +87,27 @@ static bool initialized = false;
+@@ -97,16 +88,27 @@ static bool initialized = false;
  uint8_t led_current_color = 0;
  
  // low-level method to control the LED
@@ -95,7 +96,7 @@ index 0256142..12122cb 100644
          }
      }
      if (duration_ms > 0) {
-@@ -404,16 +405,6 @@ extern void led_init_thread(void *d0, void *d1, void *d2) {
+@@ -404,16 +406,6 @@ extern void led_init_thread(void *d0, void *d1, void *d2) {
      ARG_UNUSED(d1);
      ARG_UNUSED(d2);
  
