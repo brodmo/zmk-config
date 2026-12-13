@@ -75,18 +75,20 @@
         num_sym_layer {
             display-name = "NUM/SYM";
             // -------------------------------------------------------------------------------
-            // | BOOT |     |  `  |  -  |  =  |     | BTCR |   | PREV |     |  [  |  ]  |  \  | F12 | BOOT |
-            // |      |  1  |  2  |  3  |  4  |  5  | RGB  |   | SHOT |  6  |  7  |  8  |  9  |  0  | F11  |
-            // |      | F1  | F2  | F3  | F4  | F5  |                 | F6  | F7  | F8  | F9  | F10 |      |
+            // | BOOT |  !  |  @  |  #  |  $  |  %  | BTCR |   | PREV |  ^  |  &  |  *  |  \  |  |  |  ~   |
+            // |      |  {  |  [  |  (  |  -  |  _  | RGB  |   | SHOT |  +  |  =  |  )  |  ]  |  }  |  `   |
+            // |      |  1  |  2  |  3  |  4  |  5  |                 |  6  |  7  |  8  |  9  |  0  |      |
             //                    |     |     |     |                 |     | BT1 | BT2 |
+            // Symbols need no Shift: brackets mirrored across the hands, shifted digits on top, ~ above `.
             // Knob: hue; with Shift (right pinky) held: brightness. Knob press: BT clear.
             // BT1/BT2 on the thumb keys next to L1: deliberately awkward, so they're never hit by accident.
-            // SHOT: area screenshot (Cmd+Shift+4). Tab switching lives on Hyper+D/V (Hammerspoon).
+            // Right half has no BOOT key: the keymap lives on the left, flash the right via its reset button.
+            // SHOT: area screenshot (Cmd+Shift+4). Tab switching lives on Hyper+D/V, F keys on Hyper+numbers (Hammerspoon).
             bindings = <
-                &bootloader &trans &kp GRAVE &kp MINUS &kp EQUAL &trans &bt BT_CLR      &kp C_PREV     &trans &kp LBKT &kp RBKT &kp BSLH &kp F12 &bootloader
-                &trans      &kp N1 &kp N2    &kp N3    &kp N4    &kp N5 &rgb_ug RGB_TOG &kp LG(LS(N4)) &kp N6 &kp N7   &kp N8   &kp N9   &kp N0  &kp F11
-                &trans      &kp F1 &kp F2    &kp F3    &kp F4    &kp F5                                &kp F6 &kp F7   &kp F8   &kp F9   &kp F10 &trans
-                                             &trans    &trans    &trans                                &trans &bt BT_SEL 0 &bt BT_SEL 1
+                &bootloader &kp EXCL &kp AT   &kp HASH &kp DLLR  &kp PRCNT &bt BT_CLR      &kp C_PREV     &kp CARET &kp AMPS  &kp STAR &kp BSLH &kp PIPE &kp TILDE
+                &trans      &kp LBRC &kp LBKT &kp LPAR &kp MINUS &kp UNDER &rgb_ug RGB_TOG &kp LG(LS(N4)) &kp PLUS  &kp EQUAL &kp RPAR &kp RBKT &kp RBRC &kp GRAVE
+                &trans      &kp N1   &kp N2   &kp N3   &kp N4    &kp N5                                   &kp N6    &kp N7    &kp N8   &kp N9   &kp N0   &trans
+                                              &trans   &trans    &trans                                   &trans    &bt BT_SEL 0 &bt BT_SEL 1
             >;
             sensor-bindings = <&rgb_knob>;
         };
