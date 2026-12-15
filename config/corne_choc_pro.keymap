@@ -42,6 +42,19 @@
             bindings = <&rgb_ug RGB_HUI>, <&rgb_ug RGB_BRI>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
+        // Shift turns the inner home keys of L1 into BOOT for their own half
+        rgb_boot: rgb_boot {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&rgb_ug RGB_TOG>, <&bootloader>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        shot_boot: shot_boot {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LG(LS(N4))>, <&bootloader>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
         rgb_knob: rgb_knob {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -75,19 +88,19 @@
         num_sym_layer {
             display-name = "NUM/SYM";
             // -------------------------------------------------------------------------------
-            // | BOOT |  !  |  @  |  #  |  $  |  %  | BTCR |   | PREV |  ^  |  &  |  *  |  \  |  |  |  ~   |
+            // |  ~   |  1  |  2  |  3  |  4  |  5  | BTCR |   | PREV |  6  |  7  |  8  |  9  |  0  |      |
             // |      |  {  |  [  |  (  |  -  |  _  | RGB  |   | SHOT |  +  |  =  |  )  |  ]  |  }  |  `   |
-            // |      |  1  |  2  |  3  |  4  |  5  |                 |  6  |  7  |  8  |  9  |  0  |      |
+            // |      |  !  |  @  |  #  |  $  |  %  |                 |  ^  |  &  |  *  |  \  |  |  |      |
             //                    |     |     |     |                 |     | BT1 | BT2 |
-            // Symbols need no Shift: brackets mirrored across the hands, shifted digits on top, ~ above `.
+            // Symbols need no Shift: brackets mirrored across the hands, shifted digits below.
             // Knob: hue; with Shift (right pinky) held: brightness. Knob press: BT clear.
             // BT1/BT2 on the thumb keys next to L1: deliberately awkward, so they're never hit by accident.
-            // Right half has no BOOT key: the keymap lives on the left, flash the right via its reset button.
+            // Shift+RGB / Shift+SHOT: BOOT for that half.
             // SHOT: area screenshot (Cmd+Shift+4). Tab switching lives on Hyper+D/V, F keys on Hyper+numbers (Hammerspoon).
             bindings = <
-                &bootloader &kp EXCL &kp AT   &kp HASH &kp DLLR  &kp PRCNT &bt BT_CLR      &kp C_PREV     &kp CARET &kp AMPS  &kp STAR &kp BSLH &kp PIPE &kp TILDE
-                &trans      &kp LBRC &kp LBKT &kp LPAR &kp MINUS &kp UNDER &rgb_ug RGB_TOG &kp LG(LS(N4)) &kp PLUS  &kp EQUAL &kp RPAR &kp RBKT &kp RBRC &kp GRAVE
-                &trans      &kp N1   &kp N2   &kp N3   &kp N4    &kp N5                                   &kp N6    &kp N7    &kp N8   &kp N9   &kp N0   &trans
+                &kp TILDE   &kp N1   &kp N2   &kp N3   &kp N4    &kp N5    &bt BT_CLR      &kp C_PREV     &kp N6    &kp N7    &kp N8   &kp N9   &kp N0   &trans
+                &trans      &kp LBRC &kp LBKT &kp LPAR &kp MINUS &kp UNDER &rgb_boot       &shot_boot     &kp PLUS  &kp EQUAL &kp RPAR &kp RBKT &kp RBRC &kp GRAVE
+                &trans      &kp EXCL &kp AT   &kp HASH &kp DLLR  &kp PRCNT                                &kp CARET &kp AMPS  &kp STAR &kp BSLH &kp PIPE &trans
                                               &trans   &trans    &trans                                   &trans    &bt BT_SEL 0 &bt BT_SEL 1
             >;
             sensor-bindings = <&rgb_knob>;
