@@ -10,4 +10,7 @@ build:
 reset:
 	$(RUN) reset
 
-.PHONY: build reset
+log:
+	$(RUN) log
+
+.PHONY: build reset log
